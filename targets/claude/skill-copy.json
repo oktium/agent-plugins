@@ -1,0 +1,10 @@
+{
+  "newBusinessLogin": "",
+  "signupOptions": "",
+  "existingBusiness": "If Oktium reports an existing Business, offer the workflow for adding Branches or issuing Face2 widgets.",
+  "setupResults": "For Branches that need a seller assignment, mention that they can make the assignment in Oktium 4B. Return each widget’s setup materials from Oktium for the person to use on their site.",
+  "answerCalls": "Offer Oktium 4B on the web for any device and the Oktium for Business app for iPhone or iPad. Lead with the iOS app for people using those devices.",
+  "branchLogin": "Use the client’s normal connection flow to request `onboarding:read` and `onboarding:add-branches`.",
+  "branchResults": "mention any seller assignments still needed in Oktium 4B.",
+  "widgetResults": "Return each named widget’s setup materials from Oktium for the person to use on their site. For a previously issued widget, call `face2_widget_get` with its name and return the original materials."
+}

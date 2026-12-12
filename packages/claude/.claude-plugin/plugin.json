@@ -1,6 +1,6 @@
 {
   "name": "oktium",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Set up an Oktium Business, add Branches, and create Face2 widgets with approval in Claude Code chat.",
   "author": { "name": "Oktium" },
   "homepage": "https://oktium.com",

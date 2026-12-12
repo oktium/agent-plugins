@@ -7,8 +7,10 @@ Set up Oktium from Claude Code or Codex. Both plugins connect to the same Oktium
 From this directory, run `python3 build.py`. Python 3 is the only build dependency.
 
 - Edit the skill, icon, onboarding copy, and MCP endpoint in `shared/`.
-- Edit platform manifests and install instructions in `targets/`. The Claude Code package license is in `targets/claude/LICENSE`.
+- Edit platform manifests and client-specific copy in `targets/`. The Claude Code package license is in `targets/claude/LICENSE`.
 - Local test packages are generated in `packages/claude` and `packages/codex`. Run the build again after changing a source file.
+
+For local Claude Code testing, run `claude --plugin-dir ./packages/claude` from the repository root and use `/mcp` to connect Oktium.
 
 ## Publish
 

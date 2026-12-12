@@ -6,10 +6,8 @@ Set up your Business and its first Branch in Oktium, add Branches, or get a Face
 2. Return to Claude Code and ask for the setup you want. Review the Business, Branch, and widget details that apply to your request.
 3. Approve the exact changes in chat and agree to any required policies there. Claude Code submits the setup after you approve it.
 
-Use [Oktium 4B](https://4b.oktium.com/) to manage your Business and answer calls on the web.
+The plugin sends the setup details you provide to Oktium through its MCP connection. Oktium returns the setup review, results, and any requested Face2 widget materials.
 
-## Local testing
+Use Oktium 4B to manage your Business and answer calls on the web.
 
-From this package directory, run `claude --plugin-dir .` and use `/mcp` to connect Oktium.
-
-This plugin package is available under the [MIT License](./LICENSE).
+This plugin package is available under the MIT License.

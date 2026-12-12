@@ -6,5 +6,3 @@ Set up your Business and its first Branch in Oktium, add Branches, or get a Face
 2. Return to @CLIENT@ and ask for the setup you want. Review the Business, Branch, and widget details that apply to your request.
 3. Approve the exact changes in chat and agree to any required policies there. @CLIENT@ submits the setup after you approve it.
 
-Use [Oktium 4B](https://4b.oktium.com/) to manage your Business and answer calls on the web.
-

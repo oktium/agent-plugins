@@ -4,6 +4,7 @@
 import json
 import shutil
 from pathlib import Path
+from string import Template
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -23,6 +24,13 @@ def build_package(name, output):
         shutil.copytree(SHARED / folder, output / folder)
     shutil.copytree(target / manifest_dir, output / manifest_dir)
 
+    skill = output / "skills" / "oktium-account" / "SKILL.md"
+    skill_copy = json.loads((target / "skill-copy.json").read_text(encoding="utf-8"))
+    skill.write_text(
+        Template(skill.read_text(encoding="utf-8")).substitute(skill_copy),
+        encoding="utf-8",
+    )
+
     mcp = json.loads((SHARED / ".mcp.json").read_text(encoding="utf-8"))
     if name == "codex":
         openai = json.loads((target / "openai-mcp.json").read_text(encoding="utf-8"))
@@ -32,8 +40,8 @@ def build_package(name, output):
     (output / ".mcp.json").write_text(json.dumps(mcp, indent=2) + "\n", encoding="utf-8")
 
     intro = (SHARED / "README.md").read_text(encoding="utf-8").replace("@CLIENT@", client)
-    install = (target / "install.md").read_text(encoding="utf-8")
-    (output / "README.md").write_text(f"{intro.rstrip()}\n\n{install}", encoding="utf-8")
+    readme_tail = (target / "readme-tail.md").read_text(encoding="utf-8")
+    (output / "README.md").write_text(f"{intro.rstrip()}\n\n{readme_tail}", encoding="utf-8")
 
 
 def write_zip(output, sources):

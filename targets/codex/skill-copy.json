@@ -1,0 +1,10 @@
+{
+  "newBusinessLogin": " In Codex CLI, use `codex mcp login oktium --scopes onboarding:read,onboarding:complete-setup`.",
+  "signupOptions": " The page also links to full Oktium signup and sign-in.",
+  "existingBusiness": "Follow a returned 4B handoff for an existing or unselected Business.",
+  "setupResults": "For Branches that need seller assignments, share their 4B Staff links. Return each issued widget's snippet in a copyable code block with its preview link and placement instructions.",
+  "answerCalls": "Always offer [Answer in 4B on the web](https://4b.oktium.com/login) as the browser option. For iPhone or iPad, lead with [Get Oktium for Business on the App Store](https://apps.apple.com/app/apple-store/id974934460?pt=117731914&ct=mcp&mt=8) and keep the web option available. If their answering device is unknown, show both options with platform labels. If a Branch still needs a seller assignment, mention that alongside its 4B Staff link.",
+  "branchLogin": "In Codex CLI, run `codex mcp login oktium --scopes onboarding:read,onboarding:add-branches`. In Claude Code, use `/mcp` to reconnect and request `onboarding:read` and `onboarding:add-branches`.",
+  "branchResults": "use its 4B Staff link if it still needs a seller assignment.",
+  "widgetResults": "Return each named widget's snippet in a copyable code block with its preview link and placement instructions. The person installs and deploys their snippet. To reinstall a previously issued widget, call `face2_widget_get` with its name and return the original installation artifacts."
+}
