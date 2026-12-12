@@ -39,7 +39,9 @@ def build_package(name, output):
         shutil.copyfile(target / "LICENSE", output / "LICENSE")
     (output / ".mcp.json").write_text(json.dumps(mcp, indent=2) + "\n", encoding="utf-8")
 
-    intro = (SHARED / "README.md").read_text(encoding="utf-8").replace("@CLIENT@", client)
+    manifest = json.loads((output / manifest_dir / "plugin.json").read_text(encoding="utf-8"))
+    intro = (SHARED / "README.md").read_text(encoding="utf-8")
+    intro = intro.replace("@CLIENT@", client).replace("@PLUGIN_NAME@", manifest.get("displayName", "Oktium"))
     readme_tail = (target / "readme-tail.md").read_text(encoding="utf-8")
     (output / "README.md").write_text(f"{intro.rstrip()}\n\n{readme_tail}", encoding="utf-8")
 

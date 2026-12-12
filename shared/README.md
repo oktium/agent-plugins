@@ -1,4 +1,4 @@
-# Oktium for @CLIENT@
+# @PLUGIN_NAME@ for @CLIENT@
 
 Set up your Business and its first Branch in Oktium, add Branches, or get a Face2 widget for your website. Face2 lets customers start a live conversation with your team in their browser. No customer app is required.
 
