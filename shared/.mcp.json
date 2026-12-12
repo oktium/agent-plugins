@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "oktium": {
+      "type": "http",
+      "url": "https://oktium.com/mcp"
+    }
+  }
+}

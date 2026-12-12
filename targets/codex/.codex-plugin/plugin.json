@@ -1,0 +1,23 @@
+{
+  "name": "oktium",
+  "version": "0.1.0",
+  "description": "Set up an Oktium Business, add Branches, and create Face2 widgets with approval in Codex chat.",
+  "author": { "name": "Oktium", "url": "https://oktium.com" },
+  "homepage": "https://oktium.com",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Oktium",
+    "shortDescription": "Set up your Oktium Business",
+    "longDescription": "Set up your Business and its first Branch in Oktium, add Branches, or get a Face2 widget snippet for your website. Sign in on Oktium, then review and approve your setup in Codex chat. Face2 lets customers start a live conversation with your team in their browser, with no app to install. Manage your Business and answer calls on the web in Oktium 4B.",
+    "developerName": "Oktium",
+    "category": "Productivity",
+    "capabilities": ["Business and Branch setup", "Face2 widget snippets", "Setup approval in chat"],
+    "websiteURL": "https://oktium.com",
+    "supportURL": "https://kb.oktium.com/",
+    "privacyPolicyURL": "https://oktium.com/privacy",
+    "termsOfServiceURL": "https://oktium.com/terms",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

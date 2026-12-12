@@ -1,0 +1,9 @@
+{
+  "auth": {
+    "type": "oauth",
+    "authorizationUrl": "https://api.oktium.com/mcp-oauth/authorize",
+    "tokenUrl": "https://api.oktium.com/mcp-oauth/token",
+    "registrationUrl": "https://api.oktium.com/mcp-oauth/register",
+    "client": { "mode": "dcr" }
+  }
+}
