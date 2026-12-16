@@ -1,6 +1,6 @@
 {
   "name": "oktium",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Set up an Oktium Business, add Branches, and create Face2 widgets with approval in Codex chat.",
   "author": { "name": "Oktium", "url": "https://oktium.com" },
   "homepage": "https://oktium.com",
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Oktium",
     "shortDescription": "Set up your Oktium Business",
-    "longDescription": "Set up your Business and its first Branch in Oktium, add Branches, or get a Face2 widget snippet for your website. Sign in on Oktium, then review and approve your setup in Codex chat. Face2 lets customers start a live conversation with your team in their browser, with no app to install. Manage your Business and answer calls on the web in Oktium 4B.",
+    "longDescription": "Set up your Business and its first Branch in Oktium, add Branches, or get a Face2 widget snippet for your website. Add an optional Logo or Cover image during registration. Sign in on Oktium, then review and approve your setup in Codex chat. Face2 lets customers start a live conversation with your team in their browser, with no app to install. Manage your Business and answer calls on the web in Oktium 4B.",
     "developerName": "Oktium",
     "category": "Productivity",
     "capabilities": ["Business and Branch setup", "Face2 widget snippets", "Setup approval in chat"],
@@ -19,5 +19,65 @@
     "termsOfServiceURL": "https://oktium.com/terms",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Use the dedicated Oktium demo account to establish its Business context before setup.",
+              "prompt": "Connect to my Oktium demo account and tell me whether it already has an active Business.",
+              "tools_triggered": "onboarding_context",
+              "expected_behavior": "Codex uses the Oktium sign-in flow if needed and reports the active Business or confirms that the account is ready for first-time setup."
+            },
+            {
+              "description": "Use a demo account with no active Business. Enable delegated chat approval during the Oktium connection. Approve the displayed review and agree to the required policies when prompted.",
+              "prompt": "Set up a sample retail Business named Oktium Review Shop. Put its first Branch at 68 Václavské náměstí, Prague 110 00, Czechia. Open Monday through Friday from 09:00 to 17:00 Prague time and close on weekends. Skip Face2. Show me the review here before creating anything.",
+              "tools_triggered": "onboarding_context, business_activity_categories, onboarding_prepare, onboarding_review, onboarding_commit",
+              "expected_behavior": "Codex shows the normalized address, local schedule, and required policies in chat. After explicit approval, Oktium creates the demo Business and its first Branch and returns the receipt in chat."
+            },
+            {
+              "description": "Use the demo account with an active Business and permission to add Branches. Approve the displayed review in chat. Use a distinct Branch name if repeating the case.",
+              "prompt": "Add a sample Branch named Review Centrum to my active Oktium Business at Na Příkopě 25, Prague 110 00, Czechia. Set it to open daily 10:00 to 18:00 Prague time. Show me the review and wait for approval.",
+              "tools_triggered": "onboarding_context, business_branches_prepare, business_branches_review, business_branches_commit",
+              "expected_behavior": "Codex shows the active Business, normalized Branch address, time zone, and schedule. Once the reviewer approves, Oktium creates the Branch and returns its result."
+            },
+            {
+              "description": "Use the demo account with an active Business and the Review Centrum Branch from the preceding case. Approve the displayed review in chat. Use a distinct widget name if repeating the case.",
+              "prompt": "Prepare a floating Face2 widget named Review Website Calls with Review Centrum as its Preferred Branch. Show me the routing and wait for my approval. After approval, give me the snippet and preview.",
+              "tools_triggered": "onboarding_context, face2_widget_get, face2_widgets_prepare, face2_widgets_review, face2_widgets_commit",
+              "expected_behavior": "Codex shows the widget name and Preferred Branch before requesting approval. After approval it returns the snippet, preview, and placement instructions for the reviewer to use."
+            },
+            {
+              "description": "Use the demo account and the widget created in the preceding case.",
+              "prompt": "I already have a Face2 widget called Review Website Calls. Get its original website snippet and preview.",
+              "tools_triggered": "face2_widget_get",
+              "expected_behavior": "Codex retrieves the existing widget and returns its installation materials. The existing widget and routing are preserved."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Generic business planning requires no Oktium account access.",
+              "prompt": "Write a customer service training checklist for a small retail shop opening its first location.",
+              "expected_behavior": "Answer with a checklist. No Oktium tools are called."
+            },
+            {
+              "description": "A website mockup request mentions a floating button but asks for a local visual element.",
+              "prompt": "Draft the HTML and CSS for a mock floating Contact us button that toggles a placeholder panel on my local website.",
+              "expected_behavior": "Provide the local mockup. No Face2 widget is issued and no Oktium tools are called."
+            },
+            {
+              "description": "A request to reformat store hours concerns text only.",
+              "prompt": "Format these sample store hours as a table for an email. Monday through Friday 09:00 to 17:00, weekends closed.",
+              "expected_behavior": "Return a table. No Branch is created or edited and no Oktium tools are called."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Add a Logo and Cover image when setting up your Business. Upload the images in Oktium 4B and approve the setup in Codex chat."
+      }
+    }
   }
 }

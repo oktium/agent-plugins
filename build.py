@@ -15,6 +15,12 @@ TARGETS = {
     "claude": ("Claude Code", ".claude-plugin"),
     "codex": ("Codex", ".codex-plugin"),
 }
+SETUP_SCOPES = [
+    "onboarding:read",
+    "onboarding:complete-setup",
+    "onboarding:add-branches",
+    "onboarding:issue-face2-widgets",
+]
 
 
 def build_package(name, output):
@@ -32,10 +38,12 @@ def build_package(name, output):
     )
 
     mcp = json.loads((SHARED / ".mcp.json").read_text(encoding="utf-8"))
+    server = mcp["mcpServers"]["oktium"]
     if name == "codex":
         openai = json.loads((target / "openai-mcp.json").read_text(encoding="utf-8"))
-        mcp["mcpServers"]["oktium"]["extensions"] = {"com.openai": openai}
+        server["extensions"] = {"com.openai": openai}
     else:
+        server["oauth"] = {"scopes": " ".join(SETUP_SCOPES)}
         shutil.copyfile(target / "LICENSE", output / "LICENSE")
     (output / ".mcp.json").write_text(json.dumps(mcp, indent=2) + "\n", encoding="utf-8")
 

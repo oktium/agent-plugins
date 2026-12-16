@@ -2,7 +2,10 @@
   "mcpServers": {
     "oktium": {
       "type": "http",
-      "url": "https://oktium.com/mcp"
+      "url": "https://oktium.com/mcp",
+      "oauth": {
+        "scopes": "onboarding:read onboarding:complete-setup onboarding:add-branches onboarding:issue-face2-widgets"
+      }
     }
   }
 }

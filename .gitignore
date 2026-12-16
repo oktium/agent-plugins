@@ -1,3 +1,5 @@
 /.build-*/
 /dist/
 /packages/codex/
+!/shared/.mcp.json
+!/packages/claude/.mcp.json
